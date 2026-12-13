@@ -6,23 +6,57 @@
   <title>Face of the Night — Official Winners</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-    body { background: radial-gradient(circle at top, #28203d, #09080d); color: #fff; font-family: 'Segoe UI', sans-serif; }
-    .winner-card { background: linear-gradient(145deg, rgba(255,215,0,0.18), rgba(255,255,255,0.05)); border: 2px solid #FFD700; border-radius: 20px; padding: 24px; box-shadow: 0 0 30px rgba(255,215,0,0.2); }
-    .gold-text { color: #FFD700; font-weight: 900; }
+    body {
+      background:
+        linear-gradient(rgba(10, 8, 16, 0.65), rgba(10, 8, 16, 0.78)),
+        url('image.jpg') center center / cover no-repeat fixed;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+    .gold-text {
+      background: linear-gradient(45deg, #FFD700, #FDB931, #FFF3B0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+    .winner-card {
+      background: linear-gradient(145deg, rgba(255, 215, 0, 0.18), rgba(18, 15, 28, 0.74));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid #FFD700;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 45px rgba(255, 215, 0, 0.2);
+    }
+    .glass-table-wrap {
+      background: rgba(18, 15, 28, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .table {
+      --bs-table-bg: transparent;
+      --bs-table-striped-bg: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      margin-bottom: 0;
+    }
   </style>
 </head>
 <body class="p-4">
   <div class="container" style="max-width: 1100px;">
     <div class="text-center mb-4">
-      <span class="badge bg-warning text-dark fs-6 mb-2">OFFICIAL FINAL RESULTS</span>
+      <span class="badge bg-warning text-dark fs-6 mb-2 px-3 py-1 rounded-pill fw-bold">OFFICIAL FINAL RESULTS</span>
       <h1 class="gold-text display-5">FACE OF THE NIGHT WINNERS</h1>
-      <p class="text-secondary fs-5 mb-0">Total Voters Participated: <strong id="grandTotal" class="text-white">0</strong></p>
+      <p class="text-light fs-5 mb-0">Total Voters Participated: <strong id="grandTotal" class="text-warning">0</strong></p>
     </div>
 
     <div class="row g-4 mb-5">
       <div class="col-md-6">
         <div class="winner-card text-center">
-          <div class="badge bg-info text-dark mb-2">MALE WINNER</div>
+          <div class="badge bg-info text-dark mb-2 px-3 py-1 rounded-pill fw-bold">MALE WINNER</div>
           <h2 id="maleWinnerName" class="gold-text mb-1">—</h2>
           <div id="maleWinnerDept" class="text-light mb-3">—</div>
           <div class="fs-4 fw-bold text-white"><span id="maleWinnerVotes">0</span> Votes (<span id="maleWinnerPct" class="text-warning">0.0%</span>)</div>
@@ -31,7 +65,7 @@
 
       <div class="col-md-6">
         <div class="winner-card text-center">
-          <div class="badge mb-2" style="background:#ff85a2; color:#000;">FEMALE WINNER</div>
+          <div class="badge mb-2 px-3 py-1 rounded-pill fw-bold" style="background:#ff94b0; color:#111;">FEMALE WINNER</div>
           <h2 id="femaleWinnerName" class="gold-text mb-1">—</h2>
           <div id="femaleWinnerDept" class="text-light mb-3">—</div>
           <div class="fs-4 fw-bold text-white"><span id="femaleWinnerVotes">0</span> Votes (<span id="femaleWinnerPct" class="text-warning">0.0%</span>)</div>
@@ -41,19 +75,23 @@
 
     <div class="row g-4">
       <div class="col-md-6">
-        <h5 class="text-info fw-bold">Male Final Tally & Percentage</h5>
-        <table class="table table-dark table-striped align-middle">
-          <thead><tr><th>Rank</th><th>Candidate</th><th>Dept/Client</th><th class="text-end">Votes</th><th class="text-end">%</th></tr></thead>
-          <tbody id="maleTable"></tbody>
-        </table>
+        <div class="glass-table-wrap">
+          <h5 class="text-info fw-bold mb-3">Male Final Tally & Percentage</h5>
+          <table class="table table-striped align-middle">
+            <thead><tr><th>Rank</th><th>Candidate</th><th>Dept/Client</th><th class="text-end">Votes</th><th class="text-end">%</th></tr></thead>
+            <tbody id="maleTable"></tbody>
+          </table>
+        </div>
       </div>
 
       <div class="col-md-6">
-        <h5 style="color:#ff85a2;" class="fw-bold">Female Final Tally & Percentage</h5>
-        <table class="table table-dark table-striped align-middle">
-          <thead><tr><th>Rank</th><th>Candidate</th><th>Dept/Client</th><th class="text-end">Votes</th><th class="text-end">%</th></tr></thead>
-          <tbody id="femaleTable"></tbody>
-        </table>
+        <div class="glass-table-wrap">
+          <h5 style="color:#ff94b0;" class="fw-bold mb-3">Female Final Tally & Percentage</h5>
+          <table class="table table-striped align-middle">
+            <thead><tr><th>Rank</th><th>Candidate</th><th>Dept/Client</th><th class="text-end">Votes</th><th class="text-end">%</th></tr></thead>
+            <tbody id="femaleTable"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -99,8 +137,9 @@
       const tbody = document.getElementById(tbodyId);
       tbody.innerHTML = '';
       list.forEach((c, i) => {
+        const isTop = i === 0 && c.votes > 0;
         tbody.innerHTML += `
-          <tr class="${i === 0 && c.votes > 0 ? 'table-warning text-dark fw-bold' : ''}">
+          <tr style="${isTop ? 'background: rgba(255,215,0,0.18); color: #FFD700; font-weight: 700;' : ''}">
             <td>#${i + 1}</td>
             <td>${c.name}</td>
             <td>${c.dept}</td>
