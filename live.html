@@ -65,15 +65,16 @@
       justify-content: center;
       background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 14px;
-      padding: 6px 12px;
+      border-radius: 16px;
+      padding: 8px 16px;
       box-shadow:
-        0 8px 18px rgba(0, 0, 0, 0.22),
+        0 8px 20px rgba(0, 0, 0, 0.22),
         inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      margin-bottom: 10px;
     }
 
     .logo-wrap img {
-      height: 36px;
+      height: 40px;
       width: auto;
       object-fit: contain;
       display: block;
@@ -86,6 +87,28 @@
       font-weight: 900;
       letter-spacing: 0.8px;
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .total-center-card {
+      position: relative;
+      display: inline-block;
+      min-width: 240px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 215, 0, 0.28) 0%,
+        rgba(255, 255, 255, 0.20) 50%,
+        rgba(255, 215, 0, 0.22) 100%
+      );
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      border: 1.5px solid rgba(255, 240, 150, 0.82);
+      border-radius: 20px;
+      padding: 14px 36px;
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.34),
+        0 0 22px rgba(255, 215, 0, 0.24),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.78);
+      overflow: hidden;
     }
 
     .bar-track {
@@ -108,56 +131,31 @@
       height: 100%;
       transition: width 0.5s ease;
     }
-
-    .timer-pill {
-      background: rgba(18, 15, 28, 0.58);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 215, 0, 0.75);
-      color: #FFD700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.25),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
-    }
-
-    .total-pill {
-      background: rgba(18, 15, 28, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      border-radius: 16px;
-      padding: 8px 20px;
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.25),
-        inset 0 1px 1px rgba(255, 255, 255, 0.5);
-    }
   </style>
 </head>
 <body class="p-4">
   <div class="container-fluid" style="max-width: 1200px;">
-    <div class="glass-4d mb-4 py-3 px-4">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <div class="d-flex align-items-center gap-3">
-          <div class="logo-wrap">
-            <img src="IMwhite.png" alt="i-Merch Logo">
-          </div>
-          <div>
-            <h2 class="gold-header mb-0">FACE OF THE NIGHT — LIVE VOTING</h2>
-            <small class="text-light fw-semibold" style="text-shadow: 0 1px 4px rgba(0,0,0,0.75);">I-scan ang QR Code sa inyong table/screen para bumoto</small>
-          </div>
-        </div>
+    <!-- Gitna sa taas: Logo + Title -->
+    <div class="glass-4d text-center mb-4 py-3 px-4">
+      <div class="logo-wrap">
+        <img src="IMwhite.png" alt="i-Merch Logo">
+      </div>
+      <h2 class="gold-header mb-0">FACE OF THE NIGHT — LIVE VOTING</h2>
+    </div>
 
-        <div class="d-flex align-items-center gap-3">
-          <div id="liveTimer" class="timer-pill">Naghihintay ng timer...</div>
-          <div class="total-pill text-center">
-            <div class="small text-warning text-uppercase fw-bold" style="text-shadow: 0 1px 3px rgba(0,0,0,0.7);">Total Bumuto</div>
-            <div id="totalVoters" class="fs-3 fw-bold" style="text-shadow: 0 1px 5px rgba(0,0,0,0.7);">0</div>
-          </div>
+    <!-- Gitna: Total Votes -->
+    <div class="text-center mb-4">
+      <div class="total-center-card">
+        <div class="small text-warning text-uppercase fw-bold" style="letter-spacing: 1px; text-shadow: 0 1px 4px rgba(0,0,0,0.8);">
+          Total Votes
+        </div>
+        <div id="totalVoters" class="display-5 fw-bold text-white" style="text-shadow: 0 2px 8px rgba(0,0,0,0.8);">
+          0
         </div>
       </div>
     </div>
 
+    <!-- Live Bars -->
     <div class="row g-4">
       <div class="col-md-6">
         <div class="glass-4d h-100">
@@ -177,14 +175,12 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwRcI8Ro5xkxzcjpqSU6Z7h3uJiGWtvzvZ_amtFLOa36tEeq5paIHMTGFAqw_TrIVYRqQ/exec';
-    let endTimeObj = null;
 
     async function refreshLive() {
       try {
         const res = await fetch(API_URL);
         const data = await res.json();
         document.getElementById('totalVoters').textContent = data.totalVoters;
-        if (data.endTime) endTimeObj = new Date(data.endTime);
 
         renderGroup('maleBars', data.males, 'bar-male', data.totalVoters);
         renderGroup('femaleBars', data.females, 'bar-female', data.totalVoters);
@@ -215,22 +211,8 @@
       });
     }
 
-    setInterval(() => {
-      const el = document.getElementById('liveTimer');
-      if (!endTimeObj || isNaN(endTimeObj.getTime())) return;
-      const diff = endTimeObj - new Date();
-      if (diff <= 0) {
-        el.textContent = 'VOTING CLOSED';
-        return;
-      }
-      const hrs = Math.floor(diff / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-      el.textContent = `Time Left: ${hrs > 0 ? hrs + 'h ' : ''}${mins}m ${secs}s`;
-    }, 1000);
-
     refreshLive();
-    setInterval(refreshLive, 4000);
+    setInterval(refreshLive, 3000);
   </script>
 </body>
 </html>
