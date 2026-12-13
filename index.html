@@ -12,15 +12,11 @@
     .form-control, .form-select { background-color: #171522; color: #fff; border: 1px solid rgba(255,215,0,0.35); padding: 12px; font-size: 1rem; }
     .form-control:focus, .form-select:focus { background-color: #171522; color: #fff; border-color: #FFD700; box-shadow: 0 0 0 0.2rem rgba(255,215,0,0.25); }
     .btn-gold { background: linear-gradient(45deg, #D4AF37, #FFD700); color: #000; font-weight: 700; border: none; padding: 12px; }
-    .bar-track { background: rgba(255,255,255,0.1); height: 18px; border-radius: 999px; overflow: hidden; }
-    .bar-male { background: linear-gradient(90deg, #0072ff, #00c6ff); height: 100%; transition: width 0.5s ease; }
-    .bar-female { background: linear-gradient(90deg, #ff416c, #ff85a2); height: 100%; transition: width 0.5s ease; }
-    .total-box { background: rgba(255,215,0,0.14); border: 1px solid rgba(255,215,0,0.45); border-radius: 12px; padding: 12px 16px; }
   </style>
 </head>
-<body class="py-4 px-3">
-  <div class="container" style="max-width: 540px;">
-    <div class="ballot-card shadow-lg mb-4">
+<body class="py-4 px-3 d-flex align-items-center">
+  <div class="container" style="max-width: 500px;">
+    <div class="ballot-card shadow-lg">
       <div class="text-center mb-3">
         <span class="badge bg-warning text-dark mb-1">OFFICIAL BALLOT</span>
         <h2 class="gold-text mb-0">FACE OF THE NIGHT</h2>
@@ -59,24 +55,6 @@
 
       <div id="msgBox" class="alert mt-3 mb-0 d-none"></div>
     </div>
-
-    <div id="liveBarsCard" class="ballot-card shadow-lg d-none">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h5 class="gold-text mb-0">LIVE VOTING BARS</h5>
-        <span class="badge bg-success">LIVE</span>
-      </div>
-
-      <h6 class="text-info fw-bold mb-2">Male Candidates</h6>
-      <div id="maleLiveBars" class="d-grid gap-2 mb-4"></div>
-
-      <h6 class="fw-bold mb-2" style="color:#ff85a2;">Female Candidates</h6>
-      <div id="femaleLiveBars" class="d-grid gap-2 mb-4"></div>
-
-      <div class="total-box d-flex justify-content-between align-items-center">
-        <span class="fw-bold text-warning">TOTAL BUMOTO:</span>
-        <span id="totalVotersCount" class="fs-4 fw-bold text-white">0</span>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -88,81 +66,41 @@
       localStorage.setItem('fotn_gh_token', deviceToken);
     }
 
-    window.onload = function() {
-      refreshAll(true);
-      setInterval(() => refreshAll(false), 5000);
-    };
-
-    async function refreshAll(isInitial) {
+    window.onload = async function() {
       try {
         const res = await fetch(API_URL);
         const data = await res.json();
-        if (isInitial) setupInputs(data);
-        renderLiveSection(data);
+        document.getElementById('loader').classList.add('d-none');
+
+        if (data.status === 'CLOSED') {
+          showMsg('danger', 'Sarado na ang botohan. Maraming salamat sa paglahok!');
+          return;
+        }
+
+        document.getElementById('voteForm').classList.remove('d-none');
+
+        const mSel = document.getElementById('maleSelect');
+        data.males.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.name;
+          opt.textContent = m.dept ? `${m.name} — ${m.dept}` : m.name;
+          mSel.appendChild(opt);
+        });
+
+        const fSel = document.getElementById('femaleSelect');
+        data.females.forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f.name;
+          opt.textContent = f.dept ? `${f.name} — ${f.dept}` : f.name;
+          fSel.appendChild(opt);
+        });
+
+        if (data.endTime) startCountdown(new Date(data.endTime));
       } catch (err) {
-        console.error(err);
+        document.getElementById('loader').classList.add('d-none');
+        showMsg('danger', 'Hindi ma-load ang candidates. Pakisubukan ulit.');
       }
-    }
-
-    function setupInputs(data) {
-      document.getElementById('loader').classList.add('d-none');
-      document.getElementById('liveBarsCard').classList.remove('d-none');
-
-      if (data.status === 'CLOSED') {
-        showMsg('danger', 'Sarado na ang botohan. Maraming salamat sa paglahok!');
-        return;
-      }
-
-      document.getElementById('voteForm').classList.remove('d-none');
-
-      const mSel = document.getElementById('maleSelect');
-      mSel.innerHTML = '<option value="" selected disabled>-- Piliin ang Male Candidate --</option>';
-      data.males.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m.name;
-        opt.textContent = m.dept ? `${m.name} — ${m.dept}` : m.name;
-        mSel.appendChild(opt);
-      });
-
-      const fSel = document.getElementById('femaleSelect');
-      fSel.innerHTML = '<option value="" selected disabled>-- Piliin ang Female Candidate --</option>';
-      data.females.forEach(f => {
-        const opt = document.createElement('option');
-        opt.value = f.name;
-        opt.textContent = f.dept ? `${f.name} — ${f.dept}` : f.name;
-        fSel.appendChild(opt);
-      });
-
-      if (data.endTime) startCountdown(new Date(data.endTime));
-    }
-
-    function renderLiveSection(data) {
-      document.getElementById('totalVotersCount').textContent = data.totalVoters;
-      drawBars('maleLiveBars', data.males, 'bar-male', data.totalVoters);
-      drawBars('femaleLiveBars', data.females, 'bar-female', data.totalVoters);
-    }
-
-    function drawBars(targetId, list, barClass, total) {
-      const box = document.getElementById(targetId);
-      const sorted = [...list].sort((a, b) => b.votes - a.votes);
-      const highest = Math.max(...sorted.map(x => x.votes), 1);
-      box.innerHTML = '';
-
-      sorted.forEach(c => {
-        const widthPct = total > 0 ? Math.round((c.votes / highest) * 100) : 0;
-        box.innerHTML += `
-          <div>
-            <div class="d-flex justify-content-between small mb-1">
-              <span>${c.name} <span class="text-secondary">(${c.dept})</span></span>
-              <span class="fw-bold text-warning">${c.votes} (${c.pct}%)</span>
-            </div>
-            <div class="bar-track">
-              <div class="${barClass}" style="width: ${widthPct}%;"></div>
-            </div>
-          </div>
-        `;
-      });
-    }
+    };
 
     function startCountdown(endDate) {
       const banner = document.getElementById('timerBanner');
@@ -202,7 +140,6 @@
         if (data.status === 'success') {
           showMsg('success', data.message);
           document.getElementById('voteForm').classList.add('d-none');
-          refreshAll(false);
         } else {
           showMsg('danger', data.message);
         }
