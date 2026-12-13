@@ -7,14 +7,14 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     :root {
-      --glass-border: rgba(255, 255, 255, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.58);
     }
 
     body {
       background:
         radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.16), transparent 45%),
         radial-gradient(circle at 85% 80%, rgba(255, 215, 0, 0.14), transparent 50%),
-        linear-gradient(rgba(18, 15, 26, 0.36), rgba(18, 15, 26, 0.48)),
+        linear-gradient(rgba(18, 15, 26, 0.34), rgba(18, 15, 26, 0.46)),
         url('image.jpg') center center / cover no-repeat fixed;
       color: #fff;
       font-family: 'Segoe UI', sans-serif;
@@ -25,13 +25,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 16px;
       padding: 8px 16px;
       box-shadow:
         0 8px 20px rgba(0, 0, 0, 0.22),
-        inset 0 1px 1px rgba(255, 255, 255, 0.7);
+        inset 0 1px 1px rgba(255, 255, 255, 0.75);
       margin-bottom: 10px;
     }
 
@@ -47,27 +47,32 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 900;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
     }
 
-    /* Light Transparent 4D Winner Card */
+    /* Pantay na Light Transparent 4D Winner Cards */
     .winner-card-4d {
       position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       background: linear-gradient(
         145deg,
         rgba(255, 215, 0, 0.28) 0%,
-        rgba(255, 255, 255, 0.20) 50%,
+        rgba(255, 255, 255, 0.22) 50%,
         rgba(255, 215, 0, 0.22) 100%
       );
       backdrop-filter: blur(18px) saturate(155%);
       -webkit-backdrop-filter: blur(18px) saturate(155%);
-      border: 1.5px solid rgba(255, 240, 150, 0.82);
+      border: 1.5px solid rgba(255, 240, 150, 0.85);
       border-radius: 24px;
-      padding: 28px;
+      padding: 26px 24px;
       box-shadow:
-        0 22px 52px rgba(0, 0, 0, 0.38),
-        0 0 26px rgba(255, 215, 0, 0.26),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.80),
+        0 20px 48px rgba(0, 0, 0, 0.36),
+        0 0 24px rgba(255, 215, 0, 0.24),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
         inset 0 -2px 6px rgba(255, 215, 0, 0.25);
       overflow: hidden;
     }
@@ -89,13 +94,17 @@
       pointer-events: none;
     }
 
+    /* Pantay na Glass Table Wrapper */
     .glass-table-4d {
       position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
       background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(255, 255, 255, 0.15) 50%,
-        rgba(255, 255, 255, 0.22) 100%
+        rgba(255, 255, 255, 0.30) 0%,
+        rgba(255, 255, 255, 0.17) 50%,
+        rgba(255, 255, 255, 0.24) 100%
       );
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
@@ -103,32 +112,48 @@
       border-radius: 20px;
       padding: 20px;
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.35),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.70);
+        0 18px 42px rgba(0, 0, 0, 0.34),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.72);
       overflow: hidden;
     }
 
     .table {
       --bs-table-bg: transparent;
-      --bs-table-striped-bg: rgba(255, 255, 255, 0.06);
+      --bs-table-striped-bg: rgba(255, 255, 255, 0.08);
       color: #fff;
       margin-bottom: 0;
+      table-layout: fixed;
+      width: 100%;
     }
 
     .table thead th {
       color: #FFE066;
-      border-bottom-color: rgba(255, 255, 255, 0.35);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      border-bottom-color: rgba(255, 255, 255, 0.38);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78);
+      white-space: nowrap;
+      padding: 10px 8px;
+      font-size: 0.92rem;
     }
 
     .table tbody td {
-      border-bottom-color: rgba(255, 255, 255, 0.16);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      border-bottom-color: rgba(255, 255, 255, 0.18);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.78);
+      padding: 10px 8px;
+      vertical-align: middle;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+
+    .col-rank { width: 12%; }
+    .col-cand { width: 32%; }
+    .col-dept { width: 32%; }
+    .col-votes { width: 12%; }
+    .col-pct { width: 12%; }
   </style>
 </head>
 <body class="p-4">
-  <div class="container" style="max-width: 1100px;">
+  <div class="container" style="max-width: 1140px;">
     <div class="text-center mb-4">
       <div class="logo-wrap">
         <img src="IMwhite.png" alt="i-Merch Logo">
@@ -142,12 +167,13 @@
       </p>
     </div>
 
-    <div class="row g-4 mb-5">
+    <!-- Pantay na Winner Cards -->
+    <div class="row g-4 mb-4 align-items-stretch">
       <div class="col-md-6">
         <div class="winner-card-4d text-center">
           <div class="badge bg-info text-dark mb-2 px-3 py-1 rounded-pill fw-bold">MALE WINNER</div>
-          <h2 id="maleWinnerName" class="gold-text mb-1">—</h2>
-          <div id="maleWinnerDept" class="text-light fw-semibold mb-3" style="text-shadow: 0 1px 5px rgba(0,0,0,0.8);">—</div>
+          <h2 id="maleWinnerName" class="gold-text mb-1 text-truncate w-100">—</h2>
+          <div id="maleWinnerDept" class="text-light fw-semibold mb-3 text-truncate w-100" style="text-shadow: 0 1px 5px rgba(0,0,0,0.8);">—</div>
           <div class="fs-4 fw-bold text-white" style="text-shadow: 0 1px 6px rgba(0,0,0,0.8);">
             <span id="maleWinnerVotes">0</span> Votes (<span id="maleWinnerPct" class="text-warning">0.0%</span>)
           </div>
@@ -157,8 +183,8 @@
       <div class="col-md-6">
         <div class="winner-card-4d text-center">
           <div class="badge mb-2 px-3 py-1 rounded-pill fw-bold" style="background:#ffb3c8; color:#111;">FEMALE WINNER</div>
-          <h2 id="femaleWinnerName" class="gold-text mb-1">—</h2>
-          <div id="femaleWinnerDept" class="text-light fw-semibold mb-3" style="text-shadow: 0 1px 5px rgba(0,0,0,0.8);">—</div>
+          <h2 id="femaleWinnerName" class="gold-text mb-1 text-truncate w-100">—</h2>
+          <div id="femaleWinnerDept" class="text-light fw-semibold mb-3 text-truncate w-100" style="text-shadow: 0 1px 5px rgba(0,0,0,0.8);">—</div>
           <div class="fs-4 fw-bold text-white" style="text-shadow: 0 1px 6px rgba(0,0,0,0.8);">
             <span id="femaleWinnerVotes">0</span> Votes (<span id="femaleWinnerPct" class="text-warning">0.0%</span>)
           </div>
@@ -166,24 +192,45 @@
       </div>
     </div>
 
-    <div class="row g-4">
+    <!-- Pantay na Tally Tables -->
+    <div class="row g-4 align-items-stretch">
       <div class="col-md-6">
         <div class="glass-table-4d">
           <h5 class="text-info fw-bold mb-3" style="text-shadow: 0 1px 5px rgba(0,0,0,0.8);">Male Final Tally & Percentage</h5>
-          <table class="table table-striped align-middle">
-            <thead><tr><th>Rank</th><th>Candidate</th><th>Dept/Client</th><th class="text-end">Votes</th><th class="text-end">%</th></tr></thead>
-            <tbody id="maleTable"></tbody>
-          </table>
+          <div class="table-responsive">
+            <table class="table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th class="col-rank">Rank</th>
+                  <th class="col-cand">Candidate</th>
+                  <th class="col-dept">Dept/Client</th>
+                  <th class="col-votes text-end">Votes</th>
+                  <th class="col-pct text-end">%</th>
+                </tr>
+              </thead>
+              <tbody id="maleTable"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
       <div class="col-md-6">
         <div class="glass-table-4d">
           <h5 style="color:#ffb3c8; text-shadow: 0 1px 5px rgba(0,0,0,0.8);" class="fw-bold mb-3">Female Final Tally & Percentage</h5>
-          <table class="table table-striped align-middle">
-            <thead><tr><th>Rank</th><th>Candidate</th><th>Dept/Client</th><th class="text-end">Votes</th><th class="text-end">%</th></tr></thead>
-            <tbody id="femaleTable"></tbody>
-          </table>
+          <div class="table-responsive">
+            <table class="table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th class="col-rank">Rank</th>
+                  <th class="col-cand">Candidate</th>
+                  <th class="col-dept">Dept/Client</th>
+                  <th class="col-votes text-end">Votes</th>
+                  <th class="col-pct text-end">%</th>
+                </tr>
+              </thead>
+              <tbody id="femaleTable"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -232,10 +279,10 @@
       list.forEach((c, i) => {
         const isTop = i === 0 && c.votes > 0;
         tbody.innerHTML += `
-          <tr style="${isTop ? 'background: rgba(255, 215, 0, 0.24); color: #FFE066; font-weight: 800;' : ''}">
+          <tr style="${isTop ? 'background: rgba(255, 215, 0, 0.25); color: #FFE066; font-weight: 800;' : ''}">
             <td>#${i + 1}</td>
-            <td>${c.name}</td>
-            <td>${c.dept}</td>
+            <td title="${c.name}">${c.name}</td>
+            <td title="${c.dept}">${c.dept}</td>
             <td class="text-end">${c.votes}</td>
             <td class="text-end">${c.pct}%</td>
           </tr>
